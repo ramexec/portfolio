@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react"
+
 const socials = [
   {
     label: 'GitHub',
@@ -17,6 +19,31 @@ const socials = [
 ]
 
 export const Contact = () => {
+
+  const [serverIsOnline, setServerIsOnline] = useState(false);
+
+  useEffect(() => {
+    const loadServerStatus = async () => {
+
+      try {
+        const response = await fetch('https://vps-rahul-1gb-jfkms-8080.aiccloud.online/api/v1/open/health', {
+          method: 'HEAD',
+          cache: 'no-store',
+        })
+
+        if (response.ok) {
+          setServerIsOnline(true)
+
+        } else {
+          setServerIsOnline(false)
+        }
+      }
+
+      catch (err) {
+        console.log(err);
+      }
+    }; loadServerStatus();
+  }, [])
   return (
     <section className="py-16 max-[600px]:py-11" id="contact">
       <h2 className="mb-7 text-4xl font-semibold leading-tight text-yellow-300"><span className="text-dracula-comment">03.</span> Contact</h2>
@@ -32,8 +59,9 @@ export const Contact = () => {
           </a>
         ))}
       </div>
-      <footer className="mt-12 border-t border-dracula-line pt-5 text-sm text-dracula-comment">
+      <footer className="mt-12 border-t border-dracula-line pt-5 text-sm text-dracula-comment flex justify-between">
         <p>Rahul Mondal · Portfolio 2026</p>
+        <p> s: {serverIsOnline}</p>
       </footer>
     </section>
   )
