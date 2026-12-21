@@ -27,7 +27,7 @@ export const Contact = () => {
 
       try {
         const response = await fetch('https://vps-rahul-1gb-jfkms-8080.aiccloud.online/api/v1/open/health', {
-          method: 'HEAD',
+          method: 'GET',
           cache: 'no-store',
         })
 
