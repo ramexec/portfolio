@@ -19,30 +19,22 @@ const socials = [
 ]
 
 export const Contact = () => {
-
-  const [serverIsOnline, setServerIsOnline] = useState(false);
+  const [serverStatus, setServerStatus] = useState('Checking...')
 
   useEffect(() => {
     const loadServerStatus = async () => {
-
       try {
         const response = await fetch('https://vps-rahul-1gb-jfkms-8080.aiccloud.online/api/v1/open/health', {
           method: 'GET',
           cache: 'no-store',
         })
 
-        if (response.ok) {
-          setServerIsOnline(true)
-
-        } else {
-          setServerIsOnline(false)
-        }
+        setServerStatus(response.ok ? 'Online' : 'Offline')
+      } catch {
+        setServerStatus('Unavailable')
       }
-
-      catch (err) {
-        console.log(err);
-      }
-    }; loadServerStatus();
+    }
+    loadServerStatus()
   }, [])
   return (
     <section className="py-16 max-[600px]:py-11" id="contact">
@@ -61,7 +53,7 @@ export const Contact = () => {
       </div>
       <footer className="mt-12 border-t border-dracula-line pt-5 text-sm text-dracula-comment flex justify-between">
         <p>Rahul Mondal · Portfolio 2026</p>
-        <p> s: {serverIsOnline}</p>
+        <p>s: {serverStatus}</p>
       </footer>
     </section>
   )
